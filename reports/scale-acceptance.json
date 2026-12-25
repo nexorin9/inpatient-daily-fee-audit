@@ -1,0 +1,43 @@
+{
+  "batch": "batch_synth_2000_20261215",
+  "stay_count": 2000,
+  "verdict_count": 3140,
+  "conclusion_keys": 3140,
+  "elapsed_sec": 3.1569,
+  "wall_sec": 3.6101,
+  "peak_memory_kb": 3367,
+  "acceptance_line": "2000 笔耗时 3.1569 秒（峰值内存 3367 KB）",
+  "verdict_distribution": {
+    "违规": 372,
+    "合规": 2531,
+    "不可判定": 237
+  },
+  "replay": {
+    "runs": 2,
+    "equal": true,
+    "stored_count": 3140,
+    "recomputed_count": 3140,
+    "diffs_1": [],
+    "diffs_2": []
+  },
+  "duplicate_delivery": {
+    "duplicate_delivery": true,
+    "processed_this_run": 0,
+    "verdict_count": 3140,
+    "conclusion_unchanged": true,
+    "tickets_created": 0,
+    "writeback_count": 0,
+    "idempotent": true
+  },
+  "resume": {
+    "failed_at": "模拟中途失败：已完成 300 笔后中断（检查点已保留）",
+    "checkpoint_lines_after_failure": 300,
+    "resumed_from": 300,
+    "processed_this_run": 1700,
+    "conclusion_equal_to_full_run": true,
+    "checkpoint_cleaned": true,
+    "ok": true
+  },
+  "gate_passed": true,
+  "repro_command": "python tests/stress/scale_acceptance.py"
+}

@@ -1,0 +1,30 @@
+{
+  "note": "生成数据，不参与通过判定",
+  "count": 50,
+  "seed": 9,
+  "dirty_ratio": 0.1,
+  "stay_rows": {
+    "settlement_list.csv": 46,
+    "settlement_list_no_transfer.csv": 6
+  },
+  "fee_rows": 120,
+  "dirty_forms": {
+    "gb18030_rare_name": 50,
+    "missing_transfer_columns": 6,
+    "multiheader_merged_cells": "daily_fee_detail_multiheader.csv（xlsx 降级省略）",
+    "overlong_field": 1,
+    "dirty_rows_fee": 5,
+    "dirty_rows_settlement": 1,
+    "duplicate_rows_fee": 2,
+    "duplicate_rows_settlement": 1
+  },
+  "files": [
+    "NOTE.txt",
+    "daily_fee_detail.csv",
+    "daily_fee_detail_multiheader.csv",
+    "settlement_list.csv",
+    "settlement_list_no_transfer.csv"
+  ],
+  "optional_xlsx": false,
+  "notice": "提示：已禁用可选依赖，降级为内置最小生成器（仅 CSV）"
+}

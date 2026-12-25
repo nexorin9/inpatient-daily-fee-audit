@@ -1,0 +1,82 @@
+{
+  "catalog_version": "2026-12-01",
+  "title": "住院按日计费核查项目目录",
+  "owner": "住院收费处 + 医保办结算审核岗",
+  "caliber": {
+    "day_boundary": "00:00",
+    "count_discharge_day": false,
+    "count_transfer_day": 1,
+    "count_op_day": true,
+    "op_day_source": "settlement_list",
+    "note": "caliber 参数为空时，依赖它的判定一律 undetermined（拒判），不得按默认值兜底"
+  },
+  "daily_items": {
+    "ZL0010": "床位费",
+    "HL0040": "护理费"
+  },
+  "entries": [
+    {
+      "id": "R1",
+      "kind": "rule",
+      "source": "settlement_list+daily_fee_detail",
+      "operator": "window_within_segment_days_gt",
+      "basis": "医保违规负面清单 §3.3（超标准收费：按日计费项目收费数量大于实际住院天数；源自《医疗保障基金使用监督管理条例》国务院令第 735 号 第 38 条第 3 项）",
+      "severity_weight": 0.45,
+      "output_type": "final indicator",
+      "field_map": {
+        "stay_no": "住院号",
+        "in_at": "入院时间",
+        "out_at": "出院时间",
+        "actual_stay_days": "实际住院天数",
+        "dept_code": "科室编码",
+        "item_code": "项目编码",
+        "fee_date": "费用日期",
+        "billed_qty": "收费数量"
+      }
+    },
+    {
+      "id": "R2",
+      "kind": "rule",
+      "source": "daily_fee_detail",
+      "operator": "fee_date_out_of_stay_range",
+      "basis": "医保违规负面清单 §4 第 6 条（费用日期不在住院期间；或一次性补传费用明细）",
+      "severity_weight": 0.25,
+      "output_type": "final indicator",
+      "field_map": {
+        "fee_date": "费用日期"
+      }
+    },
+    {
+      "id": "R3",
+      "kind": "rule",
+      "source": "settlement_list+daily_fee_detail",
+      "operator": "legal_transfer_cross_check",
+      "basis": "domain/cases/fraud_review_cases.json → fraud-002（正常转科本身不违规；转科当日两科室各计一天属合法负样本，依据负面清单 §3.1 第 1 项）",
+      "severity_weight": 0.2,
+      "output_type": "final indicator",
+      "field_map": {
+        "transfers": "转科科别"
+      }
+    },
+    {
+      "id": "R5",
+      "kind": "rule",
+      "source": "settlement_list",
+      "operator": "caliber_source_settlement_only",
+      "basis": "domain/dictionaries/医保结算清单字段规范.md §2/§4（国家医保局《医疗保障基金结算清单填写规范》医保办发〔2021〕34 号：口径字段仅取结算清单住院诊疗分区，不得从病案首页取）",
+      "severity_weight": 0.1,
+      "output_type": "constraint",
+      "field_map": {
+        "in_at": "入院时间",
+        "out_at": "出院时间",
+        "actual_stay_days": "实际住院天数",
+        "dept_path": "入院科别代码",
+        "transfers": "转科科别代码"
+      }
+    }
+  ],
+  "severity_thresholds": {
+    "high": 0.4,
+    "medium": 0.2
+  }
+}

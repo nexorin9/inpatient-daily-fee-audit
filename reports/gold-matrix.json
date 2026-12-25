@@ -1,0 +1,67 @@
+{
+  "catalog_version": "2026-12-01",
+  "total": 88,
+  "positives": 44,
+  "negatives": 44,
+  "precision": 1.0,
+  "recall": 1.0,
+  "reject_rate": 0.147727,
+  "accuracy": 1.0,
+  "legal_accuracy": 1.0,
+  "undetermined_recall": 1.0,
+  "tp": 44,
+  "fp": 0,
+  "fn": 0,
+  "predicted_reject": 13,
+  "confusion": {
+    "违规": {
+      "违规": 44,
+      "合规": 0,
+      "不可判定": 0,
+      "无结论": 0
+    },
+    "合规": {
+      "违规": 0,
+      "合规": 31,
+      "不可判定": 0,
+      "无结论": 0
+    },
+    "不可判定": {
+      "违规": 0,
+      "合规": 0,
+      "不可判定": 13,
+      "无结论": 0
+    },
+    "无结论": {
+      "违规": 0,
+      "合规": 0,
+      "不可判定": 0,
+      "无结论": 0
+    }
+  },
+  "by_rule": {
+    "R1": {
+      "total": 76,
+      "passed": 76,
+      "missed": 0
+    },
+    "R2": {
+      "total": 11,
+      "passed": 11,
+      "missed": 0
+    },
+    "R3": {
+      "total": 1,
+      "passed": 1,
+      "missed": 0
+    }
+  },
+  "thresholds": {
+    "precision_min": 0.95,
+    "recall_min": 0.85,
+    "reject_rate_max": 0.15
+  },
+  "thresholds_met": true,
+  "miss_count": 0,
+  "misses": []
+}

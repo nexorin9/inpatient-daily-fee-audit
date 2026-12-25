@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合规按日计费基准清单 · 导出片段</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../fee_audit/card/card.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+.page { max-width: 1180px; width: 100%; margin: 0 auto; padding: var(--space-10) var(--space-8); }
+.page-title { margin: 0; font-size: var(--text-3xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); }
+.page-sub { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.section { margin-top: var(--space-8); }
+.section-title { margin: 0 0 var(--space-1); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); font-size: var(--text-lg); font-weight: var(--font-weight-semibold); }
+.section-note { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: var(--space-4); align-items: start; }
+.card-cell { min-width: 0; }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+.state-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--text-sm); }
+.state-table th, .state-table td { padding: var(--space-2); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.state-table th { background: var(--color-surface-subtle); font-size: var(--text-xs); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.state-table code { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-secondary); }
+.state-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.state-cell { display: flex; flex-direction: column; gap: var(--space-1); min-width: 140px; }
+.state-cell__label { font-size: var(--text-xs); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.component-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.component-item { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-sm); }
+.component-item code { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-secondary); }
+.demo-card { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.demo-views [hidden] { display: none; }
+.demo-feedback { min-height: 1.5em; margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--color-primary); transition: opacity var(--duration-2) var(--ease-in-out); }
+.shot-page { max-width: 640px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+.shot-page .section-note { margin-bottom: var(--space-2); }
+@media (max-width: 1024px) {
+  .page { padding: var(--space-8) var(--space-6); }
+  .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+}
+@media (max-width: 768px) {
+  .page { padding: var(--space-6) var(--space-4); }
+  .card-grid { grid-template-columns: 1fr; }
+  .state-row { padding: var(--space-2); }
+  .state-cell { min-width: 120px; }
+  .state-table { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<style>
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); margin: 0; }
+.evidence { max-width: 980px; margin: 0 auto; padding: var(--space-6); display: grid; gap: var(--space-4); }
+.evidence__title { margin: 0; font-size: var(--text-2xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); }
+.evidence__note { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--line-height-normal); }
+.evidence__label { margin: 0 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-wide); color: var(--color-text-secondary); }
+.chat { background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4); display: grid; gap: var(--space-3); }
+.chat__meta { font-size: var(--text-xs); color: var(--color-text-secondary); text-align: center; }
+.chat__row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+.chat__avatar { width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--color-primary-subtle); color: var(--color-primary); border: 1px solid var(--color-primary-border); display: grid; place-items: center; font-size: var(--text-2xs); font-weight: var(--font-weight-semibold); }
+.chat__bubble { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); display: grid; gap: var(--space-1); }
+.chat__bubble--bot { background: var(--color-info-subtle); border-color: var(--color-info-border); }
+.chat__who { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.chat__text { font-size: var(--text-base); line-height: var(--line-height-normal); word-break: break-word; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.fact { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); display: grid; gap: var(--space-1); }
+.fact__k { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.fact__v { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); word-break: break-word; }
+.term { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--line-height-normal); white-space: pre-wrap; word-break: break-word; }
+.evidence-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.evidence-table th, .evidence-table td { border-bottom: 1px solid var(--color-border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+.evidence-table th { color: var(--color-text-secondary); font-weight: var(--font-weight-semibold); font-size: var(--text-xs); }
+.evidence-table td.num, .evidence-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evidence-table tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+<main class="evidence"><header><h1 class="evidence__title">合规按日计费基准清单 · 导出片段（真实运行产物）</h1><p class="evidence__note">第二出口：收费处开单前按 住院号 + 项目编码 自查「该患者该按日项目最多可计天数」。只读产物，不写回 HIS、不触发核查单；不可判定不反推。下方终端输出、表格与 JSON 片段均来自本次实跑。</p></header><section><p class="evidence__label">真实命令输出</p><pre class="term">$ python -m fee_audit.cli export --batch batch_20260315 --reports reports/
+批次 batch_20260315 · 口径版本 2026-12-01 · 合规按日计费基准清单（第二出口）
+------------------------------------------------------------------------
+[S2026-0001] ZL0010 床位费  最多可计 9 天
+[S2026-0002] ZL0010 床位费  最多可计 4 天（含合法豁免 1 天）
+[S2026-0003] HL0040 护理费  最多可计 8 天
+[S2026-0003] ZL0010 床位费  最多可计 8 天
+[S2026-0004] ZL0010 床位费  最多可计 14 天
+[S2026-0005] ZL0010 床位费  最多可计：—（undetermined：来源部分缺失：转科科别代码、转科时间列）
+------------------------------------------------------------------------
+共 6 条按日项目：可计 5 / 不可判定 1 / 不反推 0；跳过非按日项目 1 条</pre></section><section><p class="evidence__label">清单条目（6 条按日项目 · 可计 5 · 不可判定 1 · 跳过非按日 1）</p><table class="evidence-table"><thead><tr><th>住院号</th><th>项目</th><th>判定</th><th class="num">最多可计</th><th class="num">合法豁免</th><th>状态</th><th>说明</th></tr></thead><tbody><tr><td>S2026-0001</td><td>ZL0010 床位费</td><td>违规</td><td class="num">9 天</td><td class="num">0</td><td>ok</td><td>—</td></tr><tr><td>S2026-0002</td><td>ZL0010 床位费</td><td>合规</td><td class="num">4 天</td><td class="num">1</td><td>ok</td><td>合法豁免 1 天</td></tr><tr><td>S2026-0003</td><td>HL0040 护理费</td><td>合规</td><td class="num">8 天</td><td class="num">0</td><td>ok</td><td>—</td></tr><tr><td>S2026-0003</td><td>ZL0010 床位费</td><td>违规</td><td class="num">8 天</td><td class="num">0</td><td>ok</td><td>—</td></tr><tr><td>S2026-0004</td><td>ZL0010 床位费</td><td>合规</td><td class="num">14 天</td><td class="num">0</td><td>ok</td><td>—</td></tr><tr><td>S2026-0005</td><td>ZL0010 床位费</td><td>不可判定</td><td class="num">—</td><td class="num">0</td><td>undetermined</td><td>来源部分缺失：转科科别代码、转科时间列</td></tr></tbody></table></section><section><p class="evidence__label">baseline.json 片段（前 26 行 · 口径版本 2026-12-01）</p><pre class="term">{
+  "kind": "daily_fee_baseline",
+  "batch": "batch_20260315",
+  "catalog_version": "2026-12-01",
+  "generated_at": "2026-12-19T05:04:50Z",
+  "source": "C:/Users/Kami/Desktop/Agent-CFRS4/projects/round_163_20261215_123036/inpatient-daily-fee-audit/reports/batch_20260315/conclusion.json",
+  "purpose": "合规按日计费基准清单（第二出口）：收费处开单前按 住院号+项目编码 自查该患者该项目最多可计天数；只读产物，不写回 HIS、不触发核查单",
+  "max_billable_days_rule": "max_billable_days = billable_days + exempted_days（合法豁免，如转科当日两科室各计一天）；不可判定与非按日天数口径的违规不反推，置 null 并给出原因",
+  "daily_items": {
+    "ZL0010": "床位费",
+    "HL0040": "护理费"
+  },
+  "entries": {
+    "S2026-0001+ZL0010": {
+      "stay_no": "S2026-0001",
+      "item_code": "ZL0010",
+      "item_name": "床位费",
+      "max_billable_days": 9,
+      "status": "ok",
+      "unavailable_reason": null,
+      "verdict": "违规",
+      "billed_days": 12,
+      "billable_days": 9,
+      "exempted_days": 0,
+      "diff_days": 3,
+      "rule_id": "R1",</pre></section><p class="evidence__note">生成方式：python -m fee_audit.preview --evidence（调 report/baseline.export_baseline 实跑导出）</p></main>
+</body>
+</html>

@@ -1,0 +1,510 @@
+{
+  "engine": {
+    "total": 89,
+    "positives": 44,
+    "tp": 44,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "reject_rate": 0.146067,
+    "accuracy": 1.0,
+    "confusion": {
+      "违规": {
+        "违规": 44,
+        "合规": 0,
+        "不可判定": 0,
+        "无结论": 0
+      },
+      "合规": {
+        "违规": 0,
+        "合规": 32,
+        "不可判定": 0,
+        "无结论": 0
+      },
+      "不可判定": {
+        "违规": 0,
+        "合规": 0,
+        "不可判定": 13,
+        "无结论": 0
+      },
+      "无结论": {
+        "违规": 0,
+        "合规": 0,
+        "不可判定": 0,
+        "无结论": 0
+      }
+    }
+  },
+  "baseline": {
+    "total": 89,
+    "positives": 44,
+    "tp": 23,
+    "fp": 14,
+    "fn": 21,
+    "precision": 0.621622,
+    "recall": 0.522727,
+    "reject_rate": 0.0,
+    "accuracy": 0.58427,
+    "confusion": {
+      "违规": {
+        "违规": 23,
+        "合规": 21,
+        "不可判定": 0,
+        "无结论": 0
+      },
+      "合规": {
+        "违规": 3,
+        "合规": 29,
+        "不可判定": 0,
+        "无结论": 0
+      },
+      "不可判定": {
+        "违规": 11,
+        "合规": 2,
+        "不可判定": 0,
+        "无结论": 0
+      },
+      "无结论": {
+        "违规": 0,
+        "合规": 0,
+        "不可判定": 0,
+        "无结论": 0
+      }
+    }
+  },
+  "engine_precision_min": 0.95,
+  "precision_gap": 0.378378,
+  "recall_gap": 0.477273,
+  "confusion_diff_baseline_minus_engine": {
+    "违规->违规": -21,
+    "违规->合规": 21,
+    "合规->违规": 3,
+    "合规->合规": -3,
+    "不可判定->违规": 11,
+    "不可判定->合规": 2,
+    "不可判定->不可判定": -13
+  },
+  "baseline_false_positives": [
+    {
+      "case_id": "gold-045",
+      "title": "源表缺列「转科科别代码」→ 来源部分缺失，判不了",
+      "source": "人工标注：缺列样表-转科科别代码",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-046",
+      "title": "源表缺列「转科时间」→ 来源部分缺失，判不了",
+      "source": "人工标注：缺列样表-转科时间",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-047",
+      "title": "源表缺列「实际住院天数」→ 来源部分缺失，判不了",
+      "source": "人工标注：缺列样表-实际住院天数",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-048",
+      "title": "源表缺列「入院时间」→ 来源部分缺失，判不了",
+      "source": "人工标注：缺列样表-入院时间",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-049",
+      "title": "源表同时缺「转科科别代码」与「转科时间」→ 来源部分缺失，判不了",
+      "source": "人工标注：缺列样表-转科两列",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-050",
+      "title": "口径参数 day_boundary 未配置 → 拒判（不得按默认值兜底）",
+      "source": "人工标注：缺口径样表-day_boundary",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-051",
+      "title": "口径参数 count_discharge_day 未配置 → 拒判（不得按默认值兜底）",
+      "source": "人工标注：缺口径样表-count_discharge_day",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-052",
+      "title": "口径参数 count_transfer_day 未配置 → 拒判（不得按默认值兜底）",
+      "source": "人工标注：缺口径样表-count_transfer_day",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-053",
+      "title": "口径参数 count_op_day 未配置 → 拒判（不得按默认值兜底）",
+      "source": "人工标注：缺口径样表-count_op_day",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-054",
+      "title": "费用明细缺科室编码 → 缺科室归属字段，拒判（不用当前科室兜底）",
+      "source": "人工标注：缺科室样表",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-055",
+      "title": "费用科室不在住院科室路径中 → 缺科室归属字段，拒判",
+      "source": "人工标注：错科室样表",
+      "expected_verdict": "不可判定",
+      "baseline_verdict": "违规",
+      "engine_verdict": "不可判定",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-068",
+      "title": "手术日恰逢出院日，count_op_day=true 计入 → 可计 3 天，计费 3 天合规",
+      "source": "人工标注：手术日合法样表",
+      "expected_verdict": "合规",
+      "baseline_verdict": "违规",
+      "engine_verdict": "合规",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "gold-087",
+      "title": "同住院两个按日项目各自计满可计天数（床位费 + 护理费），均合规",
+      "source": "人工标注：多按日项目合法样表",
+      "expected_verdict": "合规",
+      "baseline_verdict": "违规",
+      "engine_verdict": "合规",
+      "engine_exempted_days": 0,
+      "engine_note": null
+    },
+    {
+      "case_id": "bench-fraud002-sibling",
+      "title": "fraud-002 同族扩展：转科当日两科室各计一天 4+7=11 > 实际 10，应合规",
+      "source": "tests/bench#fraud-002-sibling",
+      "expected_verdict": "合规",
+      "baseline_verdict": "违规",
+      "engine_verdict": "合规",
+      "engine_exempted_days": 1,
+      "engine_note": "转科当日两科室各计一天属合法，不判 R1 违规"
+    }
+  ],
+  "baseline_missed_violations": [
+    {
+      "case_id": "gold-014",
+      "title": "转出科室多计（计费 5 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-015",
+      "title": "转出科室多计（计费 6 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-016",
+      "title": "转出科室多计（计费 7 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-017",
+      "title": "转出科室多计（计费 8 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-018",
+      "title": "转入科室多计（计费 8 / 可计 7，转科日已在可计内）",
+      "source": "人工标注：脱敏批次转科样表-转入段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-019",
+      "title": "转入科室多计（计费 9 / 可计 7，转科日已在可计内）",
+      "source": "人工标注：脱敏批次转科样表-转入段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-020",
+      "title": "转入科室多计（计费 10 / 可计 7，转科日已在可计内）",
+      "source": "人工标注：脱敏批次转科样表-转入段",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-022",
+      "title": "qc-004 官方正样本：费用日期 2026-03-15 超出住院 03-01~03-10",
+      "source": "domain/cases/settlement_qc_cases.json#qc-004",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-023",
+      "title": "费用日期早于入院日（02-25 < 03-01）",
+      "source": "人工标注：越界样表-入院前",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-024",
+      "title": "费用日期晚于出院日 1 天",
+      "source": "人工标注：越界样表-出院后",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-025",
+      "title": "同项目多行集中于出院后（两行各 1 次）→ 一次性补传标记",
+      "source": "人工标注：越界样表-集中补传",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-026",
+      "title": "出院后单行计 3 次 → 一次性补传标记",
+      "source": "人工标注：越界样表-集中补传",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-027",
+      "title": "按日项目费用日期越界（收费数量未超，按 R2 违规）",
+      "source": "人工标注：越界样表-按日项目",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-028",
+      "title": "护理费费用日期在入院前 3 天",
+      "source": "人工标注：越界样表-按日项目",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-029",
+      "title": "费用日期同时早于入院且晚于出院（跨区间两行）",
+      "source": "人工标注：越界样表-双侧越界",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-032",
+      "title": "费用日期晚于出院 5 天（单次）",
+      "source": "人工标注：越界样表-出院后",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-033",
+      "title": "检查费在入院前 1 天",
+      "source": "人工标注：越界样表-入院前",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-034",
+      "title": "出院后三行同类费用（集中补传标记）",
+      "source": "人工标注：越界样表-集中补传",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-038",
+      "title": "口径 count_transfer_day=2（两科各计转科日）转出段可计 4，计 6",
+      "source": "人工标注：口径变体样表-转科",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-039",
+      "title": "口径 count_transfer_day=0（两科均不计转科日）转入段可计 6，计 8",
+      "source": "人工标注：口径变体样表-转科",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    },
+    {
+      "case_id": "gold-040",
+      "title": "口径 day_boundary=12:00：14:00 入院 / 10:00 出院可计 1 天，计 2 天",
+      "source": "人工标注：口径变体样表-日界",
+      "expected_verdict": "违规",
+      "baseline_verdict": "合规",
+      "engine_verdict": "违规"
+    }
+  ],
+  "engine_only_violations": [
+    {
+      "case_id": "gold-014",
+      "title": "转出科室多计（计费 5 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段"
+    },
+    {
+      "case_id": "gold-015",
+      "title": "转出科室多计（计费 6 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段"
+    },
+    {
+      "case_id": "gold-016",
+      "title": "转出科室多计（计费 7 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段"
+    },
+    {
+      "case_id": "gold-017",
+      "title": "转出科室多计（计费 8 / 可计 3 / 豁免转科当日 1 天）",
+      "source": "人工标注：脱敏批次转科样表-转出段"
+    },
+    {
+      "case_id": "gold-018",
+      "title": "转入科室多计（计费 8 / 可计 7，转科日已在可计内）",
+      "source": "人工标注：脱敏批次转科样表-转入段"
+    },
+    {
+      "case_id": "gold-019",
+      "title": "转入科室多计（计费 9 / 可计 7，转科日已在可计内）",
+      "source": "人工标注：脱敏批次转科样表-转入段"
+    },
+    {
+      "case_id": "gold-020",
+      "title": "转入科室多计（计费 10 / 可计 7，转科日已在可计内）",
+      "source": "人工标注：脱敏批次转科样表-转入段"
+    },
+    {
+      "case_id": "gold-022",
+      "title": "qc-004 官方正样本：费用日期 2026-03-15 超出住院 03-01~03-10",
+      "source": "domain/cases/settlement_qc_cases.json#qc-004"
+    },
+    {
+      "case_id": "gold-023",
+      "title": "费用日期早于入院日（02-25 < 03-01）",
+      "source": "人工标注：越界样表-入院前"
+    },
+    {
+      "case_id": "gold-024",
+      "title": "费用日期晚于出院日 1 天",
+      "source": "人工标注：越界样表-出院后"
+    },
+    {
+      "case_id": "gold-025",
+      "title": "同项目多行集中于出院后（两行各 1 次）→ 一次性补传标记",
+      "source": "人工标注：越界样表-集中补传"
+    },
+    {
+      "case_id": "gold-026",
+      "title": "出院后单行计 3 次 → 一次性补传标记",
+      "source": "人工标注：越界样表-集中补传"
+    },
+    {
+      "case_id": "gold-027",
+      "title": "按日项目费用日期越界（收费数量未超，按 R2 违规）",
+      "source": "人工标注：越界样表-按日项目"
+    },
+    {
+      "case_id": "gold-028",
+      "title": "护理费费用日期在入院前 3 天",
+      "source": "人工标注：越界样表-按日项目"
+    },
+    {
+      "case_id": "gold-029",
+      "title": "费用日期同时早于入院且晚于出院（跨区间两行）",
+      "source": "人工标注：越界样表-双侧越界"
+    },
+    {
+      "case_id": "gold-032",
+      "title": "费用日期晚于出院 5 天（单次）",
+      "source": "人工标注：越界样表-出院后"
+    },
+    {
+      "case_id": "gold-033",
+      "title": "检查费在入院前 1 天",
+      "source": "人工标注：越界样表-入院前"
+    },
+    {
+      "case_id": "gold-034",
+      "title": "出院后三行同类费用（集中补传标记）",
+      "source": "人工标注：越界样表-集中补传"
+    },
+    {
+      "case_id": "gold-038",
+      "title": "口径 count_transfer_day=2（两科各计转科日）转出段可计 4，计 6",
+      "source": "人工标注：口径变体样表-转科"
+    },
+    {
+      "case_id": "gold-039",
+      "title": "口径 count_transfer_day=0（两科均不计转科日）转入段可计 6，计 8",
+      "source": "人工标注：口径变体样表-转科"
+    },
+    {
+      "case_id": "gold-040",
+      "title": "口径 day_boundary=12:00：14:00 入院 / 10:00 出院可计 1 天，计 2 天",
+      "source": "人工标注：口径变体样表-日界"
+    }
+  ],
+  "baseline_only_violations": [],
+  "gate_passed": true,
+  "repro_command": "python -m pytest tests/test_bench_baseline.py -q && python tests/bench/baseline_scalar.py"
+}

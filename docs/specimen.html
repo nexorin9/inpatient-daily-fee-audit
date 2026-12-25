@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>住院按日计费核查系统 · 令牌样张</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<style>
+/* 样张页只引用令牌，不写死任何色值 / 字号 / 间距 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-height-normal);
+}
+.page { max-width: 1200px; margin: 0 auto; padding: var(--space-10) var(--space-8); }
+.page-title { font-size: var(--text-3xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); margin: 0; }
+.page-sub { color: var(--color-text-secondary); margin: var(--space-2) 0 0; font-size: var(--text-sm); }
+.section { margin-top: var(--space-8); }
+.section-title { font-size: var(--text-lg); font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
+.grid { display: grid; gap: var(--space-3); }
+.grid-color { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.grid-icon { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+.swatch-chip { height: 56px; border-bottom: 1px solid var(--color-border); }
+.swatch-body { padding: var(--space-2) var(--space-3); }
+.swatch-label { font-size: var(--text-sm); font-weight: var(--font-weight-medium); }
+.swatch-token { font-size: var(--text-2xs); color: var(--color-text-secondary); font-family: var(--font-mono); margin-top: 2px; }
+.swatch-value { font-size: var(--text-2xs); color: var(--color-text-secondary); font-family: var(--font-mono); }
+.type-row { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px dashed var(--color-border); }
+.type-token { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-secondary); width: 96px; flex: none; }
+.type-sample { color: var(--color-text); }
+.space-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) 0; }
+.space-bar { height: 12px; background: var(--color-primary); border-radius: var(--radius-sm); flex: none; }
+.space-token { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-secondary); width: 96px; flex: none; }
+.space-note { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.chip-row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) 0; }
+.chip { width: 120px; height: 56px; background: var(--color-surface); border: 1px solid var(--color-border); }
+.icon-cell { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.icon-cell .role { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.icon-cell .icon-name { font-size: var(--text-2xs); color: var(--color-text-placeholder); font-family: var(--font-mono); }
+.demo-btn { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--font-weight-medium); height: 32px; padding: 0 var(--space-4); border-radius: var(--radius-md); border: 1px solid transparent; background: var(--color-primary); color: var(--color-on-primary, var(--color-text-inverse)); cursor: pointer; transition: background-color var(--duration-1) var(--ease-in-out), transform var(--duration-1) var(--ease-in-out); }
+.demo-btn:hover { background: var(--color-primary-hover); }
+.demo-btn:active { background: var(--color-primary-active); transform: translateY(var(--motion-press-offset)); }
+.demo-btn:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+.demo-btn.is-disabled { background: var(--color-surface-subtle); color: var(--color-text-placeholder); border-color: var(--color-border); cursor: not-allowed; }
+.demo-btn.is-focus { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+.demo-btn.is-secondary { background: transparent; color: var(--color-primary); border-color: var(--color-primary-border); }
+.note { font-size: var(--text-xs); color: var(--color-text-secondary); margin-top: var(--space-2); }
+.tone-danger { color: var(--color-danger); }
+.tone-warning { color: var(--color-warning); }
+.tone-success { color: var(--color-success); }
+.tone-primary { color: var(--color-primary); }
+.tone-info { color: var(--color-info); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="page-title">住院按日计费核查系统 · 令牌样张</h1>
+<p class="page-sub">唯一真源 design-system/tokens.css · 色值由浏览器解析后回填，页面源码不写死任何色值</p>
+<section class="section"><h2 class="section-title">中性层</h2>
+<div class="grid grid-color">
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-surface)"></div><div class="swatch-body"><div class="swatch-label">卡片底</div><div class="swatch-token">--color.surface</div><div class="swatch-value" data-token="--color-surface"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-bg)"></div><div class="swatch-body"><div class="swatch-label">页面底</div><div class="swatch-token">--color.bg</div><div class="swatch-value" data-token="--color-bg"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-surface-subtle)"></div><div class="swatch-body"><div class="swatch-label">次级区块底</div><div class="swatch-token">--color.surface.subtle</div><div class="swatch-value" data-token="--color-surface-subtle"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-border)"></div><div class="swatch-body"><div class="swatch-label">分隔线</div><div class="swatch-token">--color.border</div><div class="swatch-value" data-token="--color-border"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-border-strong)"></div><div class="swatch-body"><div class="swatch-label">强分隔</div><div class="swatch-token">--color.border.strong</div><div class="swatch-value" data-token="--color-border-strong"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-text)"></div><div class="swatch-body"><div class="swatch-label">主文字</div><div class="swatch-token">--color.text</div><div class="swatch-value" data-token="--color-text"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-text-secondary)"></div><div class="swatch-body"><div class="swatch-label">次要文字</div><div class="swatch-token">--color.text.secondary</div><div class="swatch-value" data-token="--color-text-secondary"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-text-placeholder)"></div><div class="swatch-body"><div class="swatch-label">占位 / 禁用</div><div class="swatch-token">--color.text.placeholder</div><div class="swatch-value" data-token="--color-text-placeholder"></div></div></div>
+</div></section>
+<section class="section"><h2 class="section-title">主色（机构识别色取向的深青，饱和度 &lt; 60%）</h2>
+<div class="grid grid-color">
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-primary)"></div><div class="swatch-body"><div class="swatch-label">主色</div><div class="swatch-token">--color.primary</div><div class="swatch-value" data-token="--color-primary"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-primary-hover)"></div><div class="swatch-body"><div class="swatch-label">主色 悬停</div><div class="swatch-token">--color.primary.hover</div><div class="swatch-value" data-token="--color-primary-hover"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-primary-active)"></div><div class="swatch-body"><div class="swatch-label">主色 按下</div><div class="swatch-token">--color.primary.active</div><div class="swatch-value" data-token="--color-primary-active"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-primary-subtle)"></div><div class="swatch-body"><div class="swatch-label">主色 淡底</div><div class="swatch-token">--color.primary.subtle</div><div class="swatch-value" data-token="--color-primary-subtle"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-primary-border)"></div><div class="swatch-body"><div class="swatch-label">主色 描边</div><div class="swatch-token">--color.primary.border</div><div class="swatch-value" data-token="--color-primary-border"></div></div></div>
+</div></section>
+<section class="section"><h2 class="section-title">语义四色（状态专用，不得挪作装饰）</h2>
+<div class="grid grid-color">
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-danger)"></div><div class="swatch-body"><div class="swatch-label tone-danger"><svg class="fee-icon fee-icon--md fee-icon--danger" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg> 违规（多计）</div><div class="swatch-token">--color-danger</div><div class="swatch-value" data-token="--color-danger"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-warning)"></div><div class="swatch-body"><div class="swatch-label tone-warning"><svg class="fee-icon fee-icon--md fee-icon--warning" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg> 临界（差 1 天）</div><div class="swatch-token">--color-warning</div><div class="swatch-value" data-token="--color-warning"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-success)"></div><div class="swatch-body"><div class="swatch-label tone-success"><svg class="fee-icon fee-icon--md fee-icon--success" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg> 合规</div><div class="swatch-token">--color-success</div><div class="swatch-value" data-token="--color-success"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-primary)"></div><div class="swatch-body"><div class="swatch-label tone-primary"><svg class="fee-icon fee-icon--md fee-icon--primary" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg> 待确认</div><div class="swatch-token">--color-primary</div><div class="swatch-value" data-token="--color-primary"></div></div></div>
+<div class="swatch"><div class="swatch-chip" style="background: var(--color-info)"></div><div class="swatch-body"><div class="swatch-label tone-info"><svg class="fee-icon fee-icon--md fee-icon--info" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg> 判不了 / 口径提示</div><div class="swatch-token">--color-info</div><div class="swatch-value" data-token="--color-info"></div></div></div>
+</div>
+<p class="note">颜色不单独承载含义：每个状态同时给图标与文字（WCAG 1.4.1）。「判不了」用 info 色调，<strong>禁止</strong>显示成合规。</p>
+</section>
+<section class="section"><h2 class="section-title">字号阶梯（界面基数 14，rem 写法）</h2>
+<div class="type-row"><span class="type-token">--text-2xs</span><span class="type-sample" style="font-size: var(--text-2xs)">辅助标记 · 口径版本脚注</span></div>
+<div class="type-row"><span class="type-token">--text-xs</span><span class="type-sample" style="font-size: var(--text-xs)">表头 · 状态徽标</span></div>
+<div class="type-row"><span class="type-token">--text-sm</span><span class="type-sample" style="font-size: var(--text-sm)">表格正文 · 明细单元格</span></div>
+<div class="type-row"><span class="type-token">--text-base</span><span class="type-sample" style="font-size: var(--text-base)">正文 · 按钮文案</span></div>
+<div class="type-row"><span class="type-token">--text-lg</span><span class="type-sample" style="font-size: var(--text-lg)">区块标题 · 按日计费明细</span></div>
+<div class="type-row"><span class="type-token">--text-xl</span><span class="type-sample" style="font-size: var(--text-xl)">结论条副标 · 17 笔多计</span></div>
+<div class="type-row"><span class="type-token">--text-2xl</span><span class="type-sample" style="font-size: var(--text-2xl)">结论条主角 · 差 41 天</span></div>
+<div class="type-row"><span class="type-token">--text-3xl</span><span class="type-sample" style="font-size: var(--text-3xl)">页面主标题 · 住院按日计费核查</span></div>
+</section>
+<section class="section"><h2 class="section-title">间距栅格（4px 基数，8px 主格）</h2>
+<div class="space-row"><span class="space-token">--space-1</span><span class="space-bar" style="width: var(--space-1)"></span><span class="space-note">图标与文字之间</span></div>
+<div class="space-row"><span class="space-token">--space-2</span><span class="space-bar" style="width: var(--space-2)"></span><span class="space-note">单元格内左右 · 按钮之间</span></div>
+<div class="space-row"><span class="space-token">--space-3</span><span class="space-bar" style="width: var(--space-3)"></span><span class="space-note">徽标内边距</span></div>
+<div class="space-row"><span class="space-token">--space-4</span><span class="space-bar" style="width: var(--space-4)"></span><span class="space-note">卡片内边距 · 区块间距</span></div>
+<div class="space-row"><span class="space-token">--space-5</span><span class="space-bar" style="width: var(--space-5)"></span><span class="space-note">宽松区块（空态 / 错态）</span></div>
+<div class="space-row"><span class="space-token">--space-6</span><span class="space-bar" style="width: var(--space-6)"></span><span class="space-note">大区块之间</span></div>
+<div class="space-row"><span class="space-token">--space-8</span><span class="space-bar" style="width: var(--space-8)"></span><span class="space-note">预览页区块之间</span></div>
+<div class="space-row"><span class="space-token">--space-10</span><span class="space-bar" style="width: var(--space-10)"></span><span class="space-note">页面顶部留白</span></div>
+</section>
+<section class="section"><h2 class="section-title">圆角与阴影（三级，不多给）</h2>
+<div class="chip-row"><span class="space-token">--radius-sm</span><span class="chip" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-1)"></span><span class="space-note">徽标 · 小图标底 · 配 shadow-1</span></div>
+<div class="chip-row"><span class="space-token">--radius-md</span><span class="chip" style="border-radius: var(--radius-md); box-shadow: var(--shadow-2)"></span><span class="space-note">按钮 · 输入框 · 配 shadow-2</span></div>
+<div class="chip-row"><span class="space-token">--radius-lg</span><span class="chip" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-3)"></span><span class="space-note">卡片 · 浮层 · 配 shadow-3</span></div>
+</section>
+<section class="section"><h2 class="section-title">焦点可见与按钮四态</h2>
+<div class="chip-row"><button class="demo-btn">确认 17 笔</button><button class="demo-btn is-secondary">退回 3 笔</button><button class="demo-btn is-disabled" disabled>确认（拒判笔不可确认）</button><button class="demo-btn is-focus">焦点可见态</button></div>
+<p class="note">焦点环 2px 实心 + 2px 偏移；按下位移 1px（120ms）；悬停换底色（180ms）；面板进出 240ms、路由切换 320ms —— 动效只有这三处。<code>prefers-reduced-motion</code> 降级后位移与过渡取消，只保留状态色变化。</p>
+</section>
+</div>
+<script>
+document.querySelectorAll('[data-token]').forEach(function (el) {
+  var name = el.getAttribute('data-token');
+  var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  var out = el.parentElement.querySelector('.swatch-value');
+  if (out && value) { out.textContent = value; }
+});
+</script>
+</body>
+</html>

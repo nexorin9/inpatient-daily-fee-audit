@@ -1,0 +1,688 @@
+/* ============================================================================
+ * 住院按日计费核查系统 · 卡片骨架样式
+ * ----------------------------------------------------------------------------
+ * 交付形态是 IM 卡片（飞书 / 企业微信），平台不提供 CSS。本文件是**本地卡片
+ * 预览页**的渲染层，让卡片骨架在浏览器里能被截图验收（任务 44 / 47 用它出图）。
+ *
+ * 纪律（由 python3 ../cf_ui_ref.py --audit . 把守）：
+ *   1. 不写死任何色值 / 字号 / 间距 —— 全部走 design-system/tokens.css 的变量；
+ *   2. 字号一律 rem，间距走 --space-* 栅格；
+ *   3. 焦点可见（:focus-visible）与 prefers-reduced-motion 降级必须保留；
+ *   4. emoji 不得作图标（图标来自 fee_audit/card/icons.py 的 Phosphor 内联 SVG）。
+ *
+ * 组件与 docs/DESIGN.md 第二节的信息层级一一对应。
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+ * 一、色调映射：语义色 → 卡片内的局部变量
+ * 组件只引用 --fee-tone* 四个局部变量，换语义色不用改组件。
+ * ------------------------------------------------------------------------- */
+
+.fee-tone--violation {
+  --fee-tone: var(--color-danger);
+  --fee-tone-bg: var(--color-danger-subtle);
+  --fee-tone-border: var(--color-danger-border);
+  --fee-tone-text: var(--color-danger-text);
+}
+
+.fee-tone--failure {
+  --fee-tone: var(--color-danger);
+  --fee-tone-bg: var(--color-danger-subtle);
+  --fee-tone-border: var(--color-danger-border);
+  --fee-tone-text: var(--color-danger-text);
+}
+
+.fee-tone--borderline {
+  --fee-tone: var(--color-warning);
+  --fee-tone-bg: var(--color-warning-subtle);
+  --fee-tone-border: var(--color-warning-border);
+  --fee-tone-text: var(--color-warning-text);
+}
+
+.fee-tone--compliant {
+  --fee-tone: var(--color-success);
+  --fee-tone-bg: var(--color-success-subtle);
+  --fee-tone-border: var(--color-success-border);
+  --fee-tone-text: var(--color-success-text);
+}
+
+.fee-tone--pending {
+  --fee-tone: var(--color-primary);
+  --fee-tone-bg: var(--color-primary-subtle);
+  --fee-tone-border: var(--color-primary-border);
+  --fee-tone-text: var(--color-primary);
+}
+
+.fee-tone--undetermined {
+  --fee-tone: var(--color-info);
+  --fee-tone-bg: var(--color-info-subtle);
+  --fee-tone-border: var(--color-info-border);
+  --fee-tone-text: var(--color-info-text);
+}
+
+/* 图标颜色：与语义色同源（SVG 用 currentColor，取色在这里给） */
+.fee-icon--danger { color: var(--color-danger); }
+.fee-icon--warning { color: var(--color-warning); }
+.fee-icon--success { color: var(--color-success); }
+.fee-icon--primary { color: var(--color-primary); }
+.fee-icon--info { color: var(--color-info); }
+.fee-icon--muted { color: var(--color-text-secondary); }
+
+/* ---------------------------------------------------------------------------
+ * 二、卡片外壳
+ * ------------------------------------------------------------------------- */
+
+.fee-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--card-width-desktop);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-height-normal);
+}
+
+.fee-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fee-card__title {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+ * 三、结论条（主角）
+ * 视觉权重必须大于其他任何区块：字号最大、对比最强、有淡底。
+ * ------------------------------------------------------------------------- */
+
+.fee-conclusion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--fee-tone-border, var(--color-border));
+  border-left: 4px solid var(--fee-tone, var(--color-primary));
+  border-radius: var(--radius-md);
+  background: var(--fee-tone-bg, var(--color-surface-subtle));
+}
+
+.fee-conclusion__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fee-conclusion__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fee-tone, var(--color-primary));
+}
+
+.fee-conclusion__headline {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--fee-tone-text, var(--color-text));
+}
+
+.fee-conclusion__title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.fee-conclusion__summary {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 徽标：右上角状态位（待确认 / 待定口径） */
+.fee-badge {
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--fee-tone-border, var(--color-border));
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--fee-tone-text, var(--color-text-secondary));
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+ * 四、差异条（唯一图形化表达）
+ * 数值同时以文字给出，不靠颜色单独表达含义。
+ * ------------------------------------------------------------------------- */
+
+.fee-diff {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fee-diff__track {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bar-track);
+}
+
+.fee-diff__fill {
+  height: 100%;
+  background: var(--color-bar-fill);
+}
+
+/* 合法豁免段（如转科当日两科室各计一天）：不是多计，用 info 色不用溢出色 */
+.fee-diff__exempt {
+  height: 100%;
+  background: var(--color-info);
+}
+
+.fee-diff__overflow {
+  height: 100%;
+  background: var(--color-bar-overflow);
+}
+
+.fee-diff__caption {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+ * 五、明细表（账页）
+ * 行式账目：行尾写差额，数值列右对齐 + 等宽数字，表头粘性。
+ * ------------------------------------------------------------------------- */
+
+.fee-section-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.fee-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* 窄卡片里表格不横向撑破卡片：超宽时本容器内横向滚动 */
+.fee-table__scroll {
+  overflow-x: auto;
+}
+
+.fee-table__grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: var(--line-height-table);
+}
+
+.fee-th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border-strong);
+  background: var(--color-surface-subtle);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.fee-td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: top;
+}
+
+.fee-tr:hover .fee-td {
+  background: var(--color-surface-subtle);
+}
+
+.fee-td__code {
+  display: block;
+  font-size: var(--text-2xs);
+  color: var(--color-text-placeholder);
+}
+
+/* 标识符与依据行不换行：换行会把「一行一账」撑成五行；编号用等宽字体 */
+.fee-td--nowrap {
+  white-space: nowrap;
+}
+
+.fee-ident {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 数值列：右对齐 + 等宽数字（表格里的天数 / 差额上下对得齐） */
+.fee-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.fee-th.fee-num {
+  text-align: right;
+}
+
+.fee-num--diff {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-danger-text);
+}
+
+.fee-ref {
+  font-size: var(--text-2xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* 依据行锚点可点回源表位置：链接色走主色令牌，键盘聚焦可见 */
+.fee-ref__link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border-radius: var(--radius-sm);
+}
+
+.fee-ref__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.fee-ref__link:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.fee-table__foot {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* 长表（超过 200 行分页）：容器内滚动，表头粘顶，翻页不丢列名 */
+.fee-table--long .fee-table__scroll {
+  max-height: 70vh;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.fee-table--long .fee-th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* 明细分页条 */
+.fee-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.fee-pager__info {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fee-pager__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fee-pager__btn {
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+/* ---------------------------------------------------------------------------
+ * 六、拒判态（「判不了」是一等结论）
+ * ------------------------------------------------------------------------- */
+
+.fee-undetermined {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--fee-tone-border, var(--color-border));
+  border-radius: var(--radius-md);
+  background: var(--fee-tone-bg, var(--color-surface-subtle));
+}
+
+.fee-undetermined__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fee-undetermined__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--fee-tone-text, var(--color-info-text));
+}
+
+.fee-undetermined__detail {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+ * 七、口径版本脚注（页脚，回答「当时按哪套口径判的」）
+ * ------------------------------------------------------------------------- */
+
+.fee-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-2xs);
+  color: var(--color-text-secondary);
+}
+
+.fee-footnote__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fee-footnote__version {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.fee-footnote__note {
+  color: var(--color-text-placeholder);
+}
+
+/* ---------------------------------------------------------------------------
+ * 八、操作按钮组
+ * 一屏一个主角：唯一主按钮（确认），其余降级为次级文字按钮。
+ * 四态：默认 / 悬停 / 按下 / 焦点可见 / 禁用。
+ * ------------------------------------------------------------------------- */
+
+.fee-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fee-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  cursor: pointer;
+  transition: background-color var(--duration-2) var(--ease-in-out),
+    border-color var(--duration-2) var(--ease-in-out),
+    transform var(--duration-1) var(--ease-in-out),
+    box-shadow var(--duration-1) var(--ease-in-out);
+}
+
+.fee-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-1);
+}
+
+.fee-btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.fee-btn--primary:active {
+  background: var(--color-primary-active);
+  transform: translateY(var(--motion-press-offset));
+  box-shadow: none;
+}
+
+.fee-btn--secondary {
+  background: transparent;
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+.fee-btn--secondary:hover {
+  background: var(--color-primary-subtle);
+}
+
+.fee-btn--secondary:active {
+  transform: translateY(var(--motion-press-offset));
+}
+
+.fee-btn--disabled,
+.fee-btn:disabled {
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-placeholder);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 焦点可见：2px 实心环 + 2px 偏移（禁止 outline: none 了事）
+ * 卡片里每个可交互元素（按钮 / 依据行链接 / 分页按钮）都要有可见焦点环。 */
+.fee-btn:focus-visible,
+.fee-card a:focus-visible,
+.fee-card button:focus-visible,
+.fee-pager a:focus-visible,
+.fee-pager button:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* 预览页样张：强制态（把交互态静态展示出来） */
+.fee-btn.is-hover {
+  background: var(--color-primary-hover);
+}
+
+.fee-btn.is-active {
+  background: var(--color-primary-active);
+  transform: translateY(var(--motion-press-offset));
+  box-shadow: none;
+}
+
+.fee-btn.is-focus {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.fee-actions__note {
+  width: 100%;
+  margin: 0;
+  font-size: var(--text-2xs);
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+ * 九、空态
+ * 空态必须给下一步动作。
+ * ------------------------------------------------------------------------- */
+
+.fee-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  text-align: center;
+}
+
+.fee-empty__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fee-empty__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.fee-empty__hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.fee-empty__action {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------------------
+ * 十、错态
+ * 说清发生了什么 + 下一步该谁做什么。
+ * ------------------------------------------------------------------------- */
+
+.fee-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--fee-tone-border, var(--color-danger-border));
+  border-radius: var(--radius-md);
+  background: var(--fee-tone-bg, var(--color-danger-subtle));
+}
+
+.fee-error__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fee-tone, var(--color-danger));
+}
+
+.fee-error__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--fee-tone-text, var(--color-danger-text));
+}
+
+.fee-error__detail {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.fee-error__action {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+ * 十一、加载态
+ * 判定进行中，不显示按钮。
+ * ------------------------------------------------------------------------- */
+
+.fee-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+}
+
+.fee-loading__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fee-loading__icon,
+.fee-loading__head > .fee-icon {
+  display: inline-flex;
+  align-items: center;
+  animation: fee-spin 1.6s linear infinite;
+}
+
+.fee-loading__text {
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.fee-loading__percent {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.fee-loading__track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bar-track);
+}
+
+.fee-loading__bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-bar-fill);
+  transition: width var(--duration-3) var(--ease-enter);
+}
+
+@keyframes fee-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------------------------------------------------------------------
+ * 十二、降级：prefers-reduced-motion
+ * 时长归零、位移与旋转取消 —— 状态仍然可辨，因为状态同时有图标与文字。
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fee-btn,
+  .fee-loading__bar {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .fee-loading__icon,
+  .fee-loading__head > .fee-icon {
+    animation: none !important;
+  }
+}

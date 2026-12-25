@@ -1,0 +1,3412 @@
+[
+  {
+    "case_id": "gold-001",
+    "title": "fraud-004 官方正样本：按日计费监护 12 天，实际住院 9 天",
+    "input": {
+      "stay_no": "G0001",
+      "in_at": "2026-03-02 08:00",
+      "out_at": "2026-03-11 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N2",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 6,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E1"
+        },
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-09",
+          "billed_qty": 6,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E2"
+        }
+      ]
+    },
+    "expected_key": "G0001+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（fraud-004：超标准收费，收费 12 天 > 实际 9 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "domain/cases/fraud_review_cases.json#fraud-004",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3
+  },
+  {
+    "case_id": "gold-002",
+    "title": "单段住院按日项目多计 2 天（计费 10 / 可计 8）",
+    "input": {
+      "stay_no": "G0002",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-09 09:00",
+      "actual_stay_days": 8,
+      "dept_path": [
+        "0201"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N3",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0201",
+          "fee_date": "2026-03-02",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E3"
+        }
+      ]
+    },
+    "expected_key": "G0002+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 10 > 可计 8）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-003",
+    "title": "单段住院按日项目多计 1 天（计费 5 / 可计 4）",
+    "input": {
+      "stay_no": "G0003",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-05 09:00",
+      "actual_stay_days": 4,
+      "dept_path": [
+        "0201"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N4",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0201",
+          "fee_date": "2026-03-02",
+          "billed_qty": 5,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E4"
+        }
+      ]
+    },
+    "expected_key": "G0003+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 5 > 可计 4）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-004",
+    "title": "单段住院按日项目多计 2 天（计费 16 / 可计 14）",
+    "input": {
+      "stay_no": "G0004",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-15 09:00",
+      "actual_stay_days": 14,
+      "dept_path": [
+        "0301"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N5",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0301",
+          "fee_date": "2026-03-02",
+          "billed_qty": 16,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E5"
+        }
+      ]
+    },
+    "expected_key": "G0004+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 16 > 可计 14）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-005",
+    "title": "单段住院按日项目多计 3 天（计费 9 / 可计 6）",
+    "input": {
+      "stay_no": "G0005",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-07 09:00",
+      "actual_stay_days": 6,
+      "dept_path": [
+        "0301"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N6",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0301",
+          "fee_date": "2026-03-02",
+          "billed_qty": 9,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E6"
+        }
+      ]
+    },
+    "expected_key": "G0005+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 9 > 可计 6）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3
+  },
+  {
+    "case_id": "gold-006",
+    "title": "单段住院按日项目多计 3 天（计费 22 / 可计 19）",
+    "input": {
+      "stay_no": "G0006",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-20 09:00",
+      "actual_stay_days": 19,
+      "dept_path": [
+        "0401"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N7",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0401",
+          "fee_date": "2026-03-02",
+          "billed_qty": 22,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E7"
+        }
+      ]
+    },
+    "expected_key": "G0006+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 22 > 可计 19）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3
+  },
+  {
+    "case_id": "gold-007",
+    "title": "单段住院按日项目多计 2 天（计费 5 / 可计 3）",
+    "input": {
+      "stay_no": "G0007",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-04 09:00",
+      "actual_stay_days": 3,
+      "dept_path": [
+        "0401"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N8",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0401",
+          "fee_date": "2026-03-02",
+          "billed_qty": 5,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E8"
+        }
+      ]
+    },
+    "expected_key": "G0007+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 5 > 可计 3）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-008",
+    "title": "单段住院按日项目多计 1 天（计费 12 / 可计 11）",
+    "input": {
+      "stay_no": "G0008",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-12 09:00",
+      "actual_stay_days": 11,
+      "dept_path": [
+        "0501"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N9",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0501",
+          "fee_date": "2026-03-02",
+          "billed_qty": 12,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E9"
+        }
+      ]
+    },
+    "expected_key": "G0008+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 12 > 可计 11）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-009",
+    "title": "单段住院按日项目多计 8 天（计费 17 / 可计 9）",
+    "input": {
+      "stay_no": "G0009",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0501"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N10",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0501",
+          "fee_date": "2026-03-02",
+          "billed_qty": 17,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E10"
+        }
+      ]
+    },
+    "expected_key": "G0009+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 17 > 可计 9）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 8
+  },
+  {
+    "case_id": "gold-010",
+    "title": "单段住院按日项目多计 5 天（计费 12 / 可计 7）",
+    "input": {
+      "stay_no": "G0010",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-08 09:00",
+      "actual_stay_days": 7,
+      "dept_path": [
+        "0601"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N11",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0601",
+          "fee_date": "2026-03-02",
+          "billed_qty": 12,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E11"
+        }
+      ]
+    },
+    "expected_key": "G0010+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 12 > 可计 7）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 5
+  },
+  {
+    "case_id": "gold-011",
+    "title": "单段住院按日项目多计 3 天（计费 13 / 可计 10）",
+    "input": {
+      "stay_no": "G0011",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 09:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0601"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N12",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0601",
+          "fee_date": "2026-03-02",
+          "billed_qty": 13,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E12"
+        }
+      ]
+    },
+    "expected_key": "G0011+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 13 > 可计 10）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3
+  },
+  {
+    "case_id": "gold-012",
+    "title": "单段住院按日项目多计 2 天（计费 7 / 可计 5）",
+    "input": {
+      "stay_no": "G0012",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-06 09:00",
+      "actual_stay_days": 5,
+      "dept_path": [
+        "0701"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N13",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0701",
+          "fee_date": "2026-03-02",
+          "billed_qty": 7,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E13"
+        }
+      ]
+    },
+    "expected_key": "G0012+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 7 > 可计 5）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-013",
+    "title": "单段住院按日项目多计 4 天（计费 16 / 可计 12）",
+    "input": {
+      "stay_no": "G0013",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-13 09:00",
+      "actual_stay_days": 12,
+      "dept_path": [
+        "0701"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N14",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0701",
+          "fee_date": "2026-03-02",
+          "billed_qty": 16,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E14"
+        }
+      ]
+    },
+    "expected_key": "G0013+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（超标准收费：收费数量 16 > 可计 12）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次按日计费样表-单段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 4
+  },
+  {
+    "case_id": "gold-014",
+    "title": "转出科室多计（计费 5 / 可计 3 / 豁免转科当日 1 天）",
+    "input": {
+      "stay_no": "G0014",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N15",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 5,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E15"
+        }
+      ]
+    },
+    "expected_key": "G0014+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 + §3.1 第 1 项（转科当日豁免后仍超 1 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转出段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-015",
+    "title": "转出科室多计（计费 6 / 可计 3 / 豁免转科当日 1 天）",
+    "input": {
+      "stay_no": "G0015",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N16",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 6,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E16"
+        }
+      ]
+    },
+    "expected_key": "G0015+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 + §3.1 第 1 项（转科当日豁免后仍超 2 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转出段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-016",
+    "title": "转出科室多计（计费 7 / 可计 3 / 豁免转科当日 1 天）",
+    "input": {
+      "stay_no": "G0016",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N17",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 7,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E17"
+        }
+      ]
+    },
+    "expected_key": "G0016+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 + §3.1 第 1 项（转科当日豁免后仍超 3 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转出段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3
+  },
+  {
+    "case_id": "gold-017",
+    "title": "转出科室多计（计费 8 / 可计 3 / 豁免转科当日 1 天）",
+    "input": {
+      "stay_no": "G0017",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N18",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 8,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E18"
+        }
+      ]
+    },
+    "expected_key": "G0017+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 + §3.1 第 1 项（转科当日豁免后仍超 4 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转出段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 4
+  },
+  {
+    "case_id": "gold-018",
+    "title": "转入科室多计（计费 8 / 可计 7，转科日已在可计内）",
+    "input": {
+      "stay_no": "G0018",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N19",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 8,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E19"
+        }
+      ]
+    },
+    "expected_key": "G0018+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转入段收费 8 > 可计 7，转科日已在可计天数内）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转入段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-019",
+    "title": "转入科室多计（计费 9 / 可计 7，转科日已在可计内）",
+    "input": {
+      "stay_no": "G0019",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N20",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 9,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E20"
+        }
+      ]
+    },
+    "expected_key": "G0019+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转入段收费 9 > 可计 7，转科日已在可计天数内）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转入段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-020",
+    "title": "转入科室多计（计费 10 / 可计 7，转科日已在可计内）",
+    "input": {
+      "stay_no": "G0020",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N21",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E21"
+        }
+      ]
+    },
+    "expected_key": "G0020+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转入段收费 10 > 可计 7，转科日已在可计天数内）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转入段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3
+  },
+  {
+    "case_id": "gold-021",
+    "title": "转入科室多计（计费 12 / 可计 7，转科日已在可计内）",
+    "input": {
+      "stay_no": "G0021",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N22",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 12,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E22"
+        }
+      ]
+    },
+    "expected_key": "G0021+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转入段收费 12 > 可计 7，转科日已在可计天数内）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：脱敏批次转科样表-转入段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 5
+  },
+  {
+    "case_id": "gold-022",
+    "title": "qc-004 官方正样本：费用日期 2026-03-15 超出住院 03-01~03-10",
+    "input": {
+      "stay_no": "G0022",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N23",
+      "fee_items": [
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-15",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E23"
+        }
+      ]
+    },
+    "expected_key": "G0022+HX0030",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "domain/cases/settlement_qc_cases.json#qc-004",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-023",
+    "title": "费用日期早于入院日（02-25 < 03-01）",
+    "input": {
+      "stay_no": "G0023",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N24",
+      "fee_items": [
+        {
+          "item_code": "JC0020",
+          "item_name": "诊察费",
+          "dept_code": "0103",
+          "fee_date": "2026-02-25",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E24"
+        }
+      ]
+    },
+    "expected_key": "G0023+JC0020",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-入院前",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-024",
+    "title": "费用日期晚于出院日 1 天",
+    "input": {
+      "stay_no": "G0024",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N25",
+      "fee_items": [
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-11",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E25"
+        }
+      ]
+    },
+    "expected_key": "G0024+HX0030",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-出院后",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-025",
+    "title": "同项目多行集中于出院后（两行各 1 次）→ 一次性补传标记",
+    "input": {
+      "stay_no": "G0025",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N26",
+      "fee_items": [
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-12",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E26"
+        },
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-13",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E27"
+        }
+      ]
+    },
+    "expected_key": "G0025+HX0030",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间；多行集中出院后，标记一次性补传）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-集中补传",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_flags": [
+      "一次性补传"
+    ]
+  },
+  {
+    "case_id": "gold-026",
+    "title": "出院后单行计 3 次 → 一次性补传标记",
+    "input": {
+      "stay_no": "G0026",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N27",
+      "fee_items": [
+        {
+          "item_code": "JC0020",
+          "item_name": "诊察费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-13",
+          "billed_qty": 3,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E28"
+        }
+      ]
+    },
+    "expected_key": "G0026+JC0020",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间；集中出院后，标记一次性补传）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-集中补传",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_flags": [
+      "一次性补传"
+    ]
+  },
+  {
+    "case_id": "gold-027",
+    "title": "按日项目费用日期越界（收费数量未超，按 R2 违规）",
+    "input": {
+      "stay_no": "G0027",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N28",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-12",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E29"
+        }
+      ]
+    },
+    "expected_key": "G0027+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（按日项目费用日期越界）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-按日项目",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-028",
+    "title": "护理费费用日期在入院前 3 天",
+    "input": {
+      "stay_no": "G0028",
+      "in_at": "2026-03-05 08:00",
+      "out_at": "2026-03-12 09:00",
+      "actual_stay_days": 7,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N29",
+      "fee_items": [
+        {
+          "item_code": "HL0040",
+          "item_name": "护理费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E30"
+        }
+      ]
+    },
+    "expected_key": "G0028+HL0040",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期早于入院日）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-按日项目",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-029",
+    "title": "费用日期同时早于入院且晚于出院（跨区间两行）",
+    "input": {
+      "stay_no": "G0029",
+      "in_at": "2026-03-05 08:00",
+      "out_at": "2026-03-12 09:00",
+      "actual_stay_days": 7,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N30",
+      "fee_items": [
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E31"
+        },
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-14",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E32"
+        }
+      ]
+    },
+    "expected_key": "G0029+HX0030",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期跨出住院区间）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-双侧越界",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_flags": [
+      "一次性补传"
+    ]
+  },
+  {
+    "case_id": "gold-030",
+    "title": "按日项目多计且费用日期越界（同时命中 R2 标记）",
+    "input": {
+      "stay_no": "G0030",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N31",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-11",
+          "billed_qty": 12,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E33"
+        }
+      ]
+    },
+    "expected_key": "G0030+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 为主、§4 第 6 条同时命中",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：越界样表-复合命中",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 3,
+    "expected_flags": [
+      "同时命中 R2"
+    ]
+  },
+  {
+    "case_id": "gold-031",
+    "title": "按日项目多计 + 出院后补传行（同时命中 R2）",
+    "input": {
+      "stay_no": "G0031",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N32",
+      "fee_items": [
+        {
+          "item_code": "HL0040",
+          "item_name": "护理费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-12",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E34"
+        }
+      ]
+    },
+    "expected_key": "G0031+HL0040",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 为主、§4 第 6 条同时命中",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：越界样表-复合命中",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1,
+    "expected_flags": [
+      "同时命中 R2"
+    ]
+  },
+  {
+    "case_id": "gold-032",
+    "title": "费用日期晚于出院 5 天（单次）",
+    "input": {
+      "stay_no": "G0032",
+      "in_at": "2026-03-02 08:00",
+      "out_at": "2026-03-08 09:00",
+      "actual_stay_days": 6,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N33",
+      "fee_items": [
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-13",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E35"
+        }
+      ]
+    },
+    "expected_key": "G0032+HX0030",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-出院后",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-033",
+    "title": "检查费在入院前 1 天",
+    "input": {
+      "stay_no": "G0033",
+      "in_at": "2026-03-10 08:00",
+      "out_at": "2026-03-15 09:00",
+      "actual_stay_days": 5,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N34",
+      "fee_items": [
+        {
+          "item_code": "JC0020",
+          "item_name": "诊察费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-09",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E36"
+        }
+      ]
+    },
+    "expected_key": "G0033+JC0020",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-入院前",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-034",
+    "title": "出院后三行同类费用（集中补传标记）",
+    "input": {
+      "stay_no": "G0034",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-06 09:00",
+      "actual_stay_days": 5,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N35",
+      "fee_items": [
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-08",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E37"
+        },
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-09",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E38"
+        },
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-10",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E39"
+        }
+      ]
+    },
+    "expected_key": "G0034+HX0030",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（费用日期不在住院期间；集中出院后）",
+    "rule_id": "R2",
+    "is_negative": false,
+    "source": "人工标注：越界样表-集中补传",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_flags": [
+      "一次性补传"
+    ]
+  },
+  {
+    "case_id": "gold-035",
+    "title": "跨零点入出院（23:50 入院 / 次日 09:20 出院）可计 1 天，计费 2 天",
+    "input": {
+      "stay_no": "G0035",
+      "in_at": "2026-03-01 23:50",
+      "out_at": "2026-03-02 09:20",
+      "actual_stay_days": 1,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N36",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 2,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E40"
+        }
+      ]
+    },
+    "expected_key": "G0035+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按时刻切分可计 1 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：跨零点样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-036",
+    "title": "跨零点 2 夜（23:50 入院 / 第三日 09:20 出院）可计 2 天，计费 3 天",
+    "input": {
+      "stay_no": "G0036",
+      "in_at": "2026-03-01 23:50",
+      "out_at": "2026-03-03 09:20",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N37",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E41"
+        }
+      ]
+    },
+    "expected_key": "G0036+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按时刻切分可计 2 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：跨零点样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-037",
+    "title": "口径 count_discharge_day=true 时出院日计入，可计 5 天，计费 6 天",
+    "input": {
+      "stay_no": "G0037",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-05 09:00",
+      "actual_stay_days": 4,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N38",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 6,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E42"
+        }
+      ],
+      "caliber_override": {
+        "count_discharge_day": true
+      }
+    },
+    "expected_key": "G0037+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（出院日计入可计 5 天，计费 6 > 5）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：口径变体样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-038",
+    "title": "口径 count_transfer_day=2（两科各计转科日）转出段可计 4，计 6",
+    "input": {
+      "stay_no": "G0038",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N39",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 6,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E43"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": 2
+      }
+    },
+    "expected_key": "G0038+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转科日两科各计一天，转出段可计 4 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：口径变体样表-转科",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-039",
+    "title": "口径 count_transfer_day=0（两科均不计转科日）转入段可计 6，计 8",
+    "input": {
+      "stay_no": "G0039",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N40",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 8,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E44"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": 0
+      }
+    },
+    "expected_key": "G0039+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（两科均不计转科日，转入段可计 6 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：口径变体样表-转科",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-040",
+    "title": "口径 day_boundary=12:00：14:00 入院 / 10:00 出院可计 1 天，计 2 天",
+    "input": {
+      "stay_no": "G0040",
+      "in_at": "2026-03-01 14:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N41",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 2,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E45"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": "12:00"
+      }
+    },
+    "expected_key": "G0040+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（day_boundary=12:00 切分后可计 1 天）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：口径变体样表-日界",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-041",
+    "title": "口径 day_boundary=admission：入院时刻起算可计 1 天，计 3 天",
+    "input": {
+      "stay_no": "G0041",
+      "in_at": "2026-03-01 14:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N42",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E46"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": "admission"
+      }
+    },
+    "expected_key": "G0041+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（入院时刻起算可计 1 天，计 3 > 1）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：口径变体样表-日界",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-042",
+    "title": "口径 count_op_day=false：手术日恰逢出院日不计，可计 2 天，计 3 天",
+    "input": {
+      "stay_no": "G0042",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N43",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E47"
+        }
+      ],
+      "op_dates": [
+        "2026-03-03"
+      ],
+      "caliber_override": {
+        "count_op_day": false
+      }
+    },
+    "expected_key": "G0042+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（count_op_day=false 时手术日不补计）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：手术日口径样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 1
+  },
+  {
+    "case_id": "gold-043",
+    "title": "同住院两项目：床位费超计 2 天 + 化验费出院后 2 天",
+    "input": {
+      "stay_no": "G0043",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N44",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 11,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E48"
+        },
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-12",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E49"
+        }
+      ]
+    },
+    "expected_key": "G0043+ZL0010",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（主要目标项目床位费 11 > 9，另含越界化验费）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：复合样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 2
+  },
+  {
+    "case_id": "gold-044",
+    "title": "护理费按日计费 15 天，实际住院 10 天（可计 10 天）",
+    "input": {
+      "stay_no": "G0044",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 09:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0105"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N45",
+      "fee_items": [
+        {
+          "item_code": "HL0040",
+          "item_name": "护理费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-06",
+          "billed_qty": 15,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E50"
+        }
+      ]
+    },
+    "expected_key": "G0044+HL0040",
+    "expected_verdict": "违规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（护理费 15 > 可计 10）",
+    "rule_id": "R1",
+    "is_negative": false,
+    "source": "人工标注：按日计费样表-护理",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_diff_days": 5
+  },
+  {
+    "case_id": "gold-045",
+    "title": "源表缺列「转科科别代码」→ 来源部分缺失，判不了",
+    "input": {
+      "stay_no": "G0045",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [
+        "转科科别代码"
+      ],
+      "stay_row_ref": "csv:settlement_list!N46",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E51"
+        }
+      ]
+    },
+    "expected_key": "G0045+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "来源不完整：结算清单缺列，不得静默补值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺列样表-转科科别代码",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "来源部分缺失"
+  },
+  {
+    "case_id": "gold-046",
+    "title": "源表缺列「转科时间」→ 来源部分缺失，判不了",
+    "input": {
+      "stay_no": "G0046",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [
+        "转科时间"
+      ],
+      "stay_row_ref": "csv:settlement_list!N47",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E52"
+        }
+      ]
+    },
+    "expected_key": "G0046+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "来源不完整：结算清单缺列，不得静默补值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺列样表-转科时间",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "来源部分缺失"
+  },
+  {
+    "case_id": "gold-047",
+    "title": "源表缺列「实际住院天数」→ 来源部分缺失，判不了",
+    "input": {
+      "stay_no": "G0047",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [
+        "实际住院天数"
+      ],
+      "stay_row_ref": "csv:settlement_list!N48",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E53"
+        }
+      ]
+    },
+    "expected_key": "G0047+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "来源不完整：结算清单缺列，不得静默补值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺列样表-实际住院天数",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "来源部分缺失"
+  },
+  {
+    "case_id": "gold-048",
+    "title": "源表缺列「入院时间」→ 来源部分缺失，判不了",
+    "input": {
+      "stay_no": "G0048",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [
+        "入院时间"
+      ],
+      "stay_row_ref": "csv:settlement_list!N49",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E54"
+        }
+      ]
+    },
+    "expected_key": "G0048+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "来源不完整：结算清单缺列，不得静默补值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺列样表-入院时间",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "来源部分缺失"
+  },
+  {
+    "case_id": "gold-049",
+    "title": "源表同时缺「转科科别代码」与「转科时间」→ 来源部分缺失，判不了",
+    "input": {
+      "stay_no": "G0049",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [
+        "转科科别代码",
+        "转科时间"
+      ],
+      "stay_row_ref": "csv:settlement_list!N50",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E55"
+        }
+      ]
+    },
+    "expected_key": "G0049+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "来源不完整：结算清单缺转科两列，不得按无转科处理",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺列样表-转科两列",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "来源部分缺失"
+  },
+  {
+    "case_id": "gold-050",
+    "title": "口径参数 day_boundary 未配置 → 拒判（不得按默认值兜底）",
+    "input": {
+      "stay_no": "G0050",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N51",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E56"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": null
+      }
+    },
+    "expected_key": "G0050+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "本院口径未配置 day_boundary，不得猜默认值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺口径样表-day_boundary",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "口径未配置"
+  },
+  {
+    "case_id": "gold-051",
+    "title": "口径参数 count_discharge_day 未配置 → 拒判（不得按默认值兜底）",
+    "input": {
+      "stay_no": "G0051",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N52",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E57"
+        }
+      ],
+      "caliber_override": {
+        "count_discharge_day": null
+      }
+    },
+    "expected_key": "G0051+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "本院口径未配置 count_discharge_day，不得猜默认值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺口径样表-count_discharge_day",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "口径未配置"
+  },
+  {
+    "case_id": "gold-052",
+    "title": "口径参数 count_transfer_day 未配置 → 拒判（不得按默认值兜底）",
+    "input": {
+      "stay_no": "G0052",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N53",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E58"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": null
+      }
+    },
+    "expected_key": "G0052+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "本院口径未配置 count_transfer_day，不得猜默认值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺口径样表-count_transfer_day",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "口径未配置"
+  },
+  {
+    "case_id": "gold-053",
+    "title": "口径参数 count_op_day 未配置 → 拒判（不得按默认值兜底）",
+    "input": {
+      "stay_no": "G0053",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N54",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E59"
+        }
+      ],
+      "caliber_override": {
+        "count_op_day": null
+      }
+    },
+    "expected_key": "G0053+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "本院口径未配置 count_op_day，不得猜默认值",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺口径样表-count_op_day",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "口径未配置"
+  },
+  {
+    "case_id": "gold-054",
+    "title": "费用明细缺科室编码 → 缺科室归属字段，拒判（不用当前科室兜底）",
+    "input": {
+      "stay_no": "G0054",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N55",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E60"
+        }
+      ]
+    },
+    "expected_key": "G0054+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "窗口归属失败：费用行无科室归属字段",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：缺科室样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "缺少科室归属字段"
+  },
+  {
+    "case_id": "gold-055",
+    "title": "费用科室不在住院科室路径中 → 缺科室归属字段，拒判",
+    "input": {
+      "stay_no": "G0055",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-10 09:00",
+      "actual_stay_days": 9,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N56",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0999",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E61"
+        }
+      ]
+    },
+    "expected_key": "G0055+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "窗口归属失败：费用科室无法匹配任何住院段",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：错科室样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "缺少科室归属字段"
+  },
+  {
+    "case_id": "gold-056",
+    "title": "住院 A→B→A 转回：同一费用科室对应两段 → 实体绑定歧义，拒判",
+    "input": {
+      "stay_no": "G0056",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105",
+        "0103"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        },
+        {
+          "out_at": "2026-03-07 09:00",
+          "dept_from": "0105",
+          "in_at": "2026-03-07 09:00",
+          "dept_to": "0103"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N57",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E62"
+        }
+      ]
+    },
+    "expected_key": "G0056+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "实体绑定歧义：费用科室 0103 对应两个住院段，须人工裁定",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转回样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "实体绑定歧义"
+  },
+  {
+    "case_id": "gold-057",
+    "title": "转科时刻晚于出院时刻（记录矛盾）→ 来源部分缺失，拒判",
+    "input": {
+      "stay_no": "G0057",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-15 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-15 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N58",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 10,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E63"
+        }
+      ]
+    },
+    "expected_key": "G0057+ZL0010",
+    "expected_verdict": "不可判定",
+    "expected_basis": "来源部分缺失：转科时间晚于出院时间，分段失败",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科时间矛盾样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）",
+    "expected_reject_prefix": "来源部分缺失"
+  },
+  {
+    "case_id": "gold-058",
+    "title": "fraud-002 官方合法负样本：正常转科，转科当日两科室各计一天不构成违规",
+    "input": {
+      "stay_no": "G0058",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N59",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 4,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E64"
+        }
+      ]
+    },
+    "expected_key": "G0058+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.1 第 1 项（fraud-002：正常转科不构成分解住院，转科当日两科各计一天合法）",
+    "rule_id": "R3",
+    "is_negative": true,
+    "source": "domain/cases/fraud_review_cases.json#fraud-002",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-059",
+    "title": "出院当日不计：实际住院 2 天，可计 2 天，计费 2 天合规",
+    "input": {
+      "stay_no": "G0059",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-03 09:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N60",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 2,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E65"
+        }
+      ]
+    },
+    "expected_key": "G0059+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 2 = 可计 2，未超标准）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：脱敏批次合法样表-出院日不计",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-060",
+    "title": "出院当日不计：实际住院 3 天，可计 3 天，计费 3 天合规",
+    "input": {
+      "stay_no": "G0060",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-04 09:00",
+      "actual_stay_days": 3,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N61",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E66"
+        }
+      ]
+    },
+    "expected_key": "G0060+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 3 = 可计 3，未超标准）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：脱敏批次合法样表-出院日不计",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-061",
+    "title": "出院当日不计：实际住院 5 天，可计 5 天，计费 5 天合规",
+    "input": {
+      "stay_no": "G0061",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-06 09:00",
+      "actual_stay_days": 5,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N62",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 5,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E67"
+        }
+      ]
+    },
+    "expected_key": "G0061+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 5 = 可计 5，未超标准）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：脱敏批次合法样表-出院日不计",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-062",
+    "title": "出院当日不计：实际住院 8 天，可计 8 天，计费 8 天合规",
+    "input": {
+      "stay_no": "G0062",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-09 09:00",
+      "actual_stay_days": 8,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N63",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 8,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E68"
+        }
+      ]
+    },
+    "expected_key": "G0062+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 8 = 可计 8，未超标准）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：脱敏批次合法样表-出院日不计",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-063",
+    "title": "出院当日不计：实际住院 15 天，可计 15 天，计费 15 天合规",
+    "input": {
+      "stay_no": "G0063",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-16 09:00",
+      "actual_stay_days": 15,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N64",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 15,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E69"
+        }
+      ]
+    },
+    "expected_key": "G0063+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 15 = 可计 15，未超标准）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：脱敏批次合法样表-出院日不计",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-064",
+    "title": "跨零点入出院按时刻切分：23:50 入院 / 03-02 09:20 出院，计费 1 天合规",
+    "input": {
+      "stay_no": "G0064",
+      "in_at": "2026-03-01 23:50",
+      "out_at": "2026-03-02 09:20",
+      "actual_stay_days": 1,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N65",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-01",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E70"
+        }
+      ]
+    },
+    "expected_key": "G0064+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按时刻切分可计 1 天，计费不超）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：跨零点合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-065",
+    "title": "跨零点入出院按时刻切分：23:50 入院 / 03-02 00:10 出院，计费 1 天合规",
+    "input": {
+      "stay_no": "G0065",
+      "in_at": "2026-03-01 23:50",
+      "out_at": "2026-03-02 00:10",
+      "actual_stay_days": 1,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N66",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-01",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E71"
+        }
+      ]
+    },
+    "expected_key": "G0065+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按时刻切分可计 1 天，计费不超）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：跨零点合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-066",
+    "title": "跨零点入出院按时刻切分：23:50 入院 / 03-03 09:20 出院，计费 2 天合规",
+    "input": {
+      "stay_no": "G0066",
+      "in_at": "2026-03-01 23:50",
+      "out_at": "2026-03-03 09:20",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N67",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 2,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E72"
+        }
+      ]
+    },
+    "expected_key": "G0066+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按时刻切分可计 2 天，计费不超）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：跨零点合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-067",
+    "title": "跨零点入出院按时刻切分：22:00 入院 / 03-04 06:00 出院，计费 3 天合规",
+    "input": {
+      "stay_no": "G0067",
+      "in_at": "2026-03-01 22:00",
+      "out_at": "2026-03-04 06:00",
+      "actual_stay_days": 3,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N68",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E73"
+        }
+      ]
+    },
+    "expected_key": "G0067+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按时刻切分可计 3 天，计费不超）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：跨零点合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-068",
+    "title": "手术日恰逢出院日，count_op_day=true 计入 → 可计 3 天，计费 3 天合规",
+    "input": {
+      "stay_no": "G0068",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N69",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E74"
+        }
+      ],
+      "op_dates": [
+        "2026-03-03"
+      ]
+    },
+    "expected_key": "G0068+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（手术日按口径计入，计费 3 = 可计 3）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：手术日合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-069",
+    "title": "手术日在住院期间，出院日不计 → 可计 4 天，计费 4 天合规",
+    "input": {
+      "stay_no": "G0069",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-05 10:00",
+      "actual_stay_days": 4,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N70",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 4,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E75"
+        }
+      ],
+      "op_dates": [
+        "2026-03-03"
+      ]
+    },
+    "expected_key": "G0069+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（手术日已包含在正常可计日内，计费 4 = 可计 4）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：手术日合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-070",
+    "title": "手术日口径 count_op_day=false 且手术日非出院日 → 可计 3 天，计费 3 天合规",
+    "input": {
+      "stay_no": "G0070",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-04 10:00",
+      "actual_stay_days": 3,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N71",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E76"
+        }
+      ],
+      "op_dates": [
+        "2026-03-02"
+      ],
+      "caliber_override": {
+        "count_op_day": false
+      }
+    },
+    "expected_key": "G0070+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（手术日非出院日，按常规可计 3 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：手术日合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-071",
+    "title": "口径 day_boundary=12:00：08:00 入院 / 次日 10:00 出院可计 1 天，计费 1 天合规",
+    "input": {
+      "stay_no": "G0071",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-02 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N72",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-01",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E77"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": "12:00"
+      }
+    },
+    "expected_key": "G0071+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（口径 day_boundary=12:00 切分后可计 1 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：日界合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-072",
+    "title": "口径 day_boundary=12:00：14:00 入院 / 第三日 10:00 出院可计 1 天，计费 1 天合规",
+    "input": {
+      "stay_no": "G0072",
+      "in_at": "2026-03-01 14:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N73",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E78"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": "12:00"
+      }
+    },
+    "expected_key": "G0072+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（口径 day_boundary=12:00 切分后可计 1 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：日界合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-073",
+    "title": "口径 day_boundary=12:00：14:00 入院 / 第四日 10:00 出院可计 2 天，计费 2 天合规",
+    "input": {
+      "stay_no": "G0073",
+      "in_at": "2026-03-01 14:00",
+      "out_at": "2026-03-04 10:00",
+      "actual_stay_days": 3,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N74",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 2,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E79"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": "12:00"
+      }
+    },
+    "expected_key": "G0073+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（口径 day_boundary=12:00 切分后可计 2 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：日界合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-074",
+    "title": "口径 day_boundary=admission：入院时刻起算可计 1 天，计费 1 天合规",
+    "input": {
+      "stay_no": "G0074",
+      "in_at": "2026-03-01 14:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N75",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-02",
+          "billed_qty": 1,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E80"
+        }
+      ],
+      "caliber_override": {
+        "day_boundary": "admission"
+      }
+    },
+    "expected_key": "G0074+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（口径 day_boundary=admission 切分后可计 1 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：日界合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-075",
+    "title": "转科转出段计费 3 天 = 可计 3 天，合规",
+    "input": {
+      "stay_no": "G0075",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N76",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E81"
+        }
+      ]
+    },
+    "expected_key": "G0075+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转出段可计 3 天，计费 3 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科合法样表-转出段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-076",
+    "title": "转科转入段计费 7 天 = 可计 7 天，合规（转科日归转入段）",
+    "input": {
+      "stay_no": "G0076",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N77",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 7,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E82"
+        }
+      ]
+    },
+    "expected_key": "G0076+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（转入段可计 7 天，计费 7 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科合法样表-转入段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-077",
+    "title": "转科两段均计满可计天数（3 + 7 = 10 = 实际住院日），合规",
+    "input": {
+      "stay_no": "G0077",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N78",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E83"
+        },
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 7,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E84"
+        }
+      ]
+    },
+    "expected_key": "G0077+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 + §3.1 第 1 项（两段各在可计内，合计等于实际住院天数）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科合法样表-两段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-078",
+    "title": "转科当日仅转入科室计 1 次，转出段不重复计，合规",
+    "input": {
+      "stay_no": "G0078",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-08 10:00",
+      "actual_stay_days": 7,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N79",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E85"
+        },
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-07",
+          "billed_qty": 4,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E86"
+        }
+      ]
+    },
+    "expected_key": "G0078+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3 + §3.1 第 1 项（转出段 3、转入段 4 各在可计内）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科合法样表-两段",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-079",
+    "title": "口径 count_transfer_day=2：转出段可计 4 天，计费 4 天合规",
+    "input": {
+      "stay_no": "G0079",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N80",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 4,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E87"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": 2
+      }
+    },
+    "expected_key": "G0079+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（count_transfer_day=2 转出段可计 4 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科口径合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-080",
+    "title": "口径 count_transfer_day=2：转入段可计 7 天，计费 7 天合规",
+    "input": {
+      "stay_no": "G0080",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N81",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 7,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E88"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": 2
+      }
+    },
+    "expected_key": "G0080+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（count_transfer_day=2 转入段可计 7 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科口径合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-081",
+    "title": "口径 count_transfer_day=0：转出段可计 3 天，计费 3 天合规",
+    "input": {
+      "stay_no": "G0081",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N82",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 3,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E89"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": 0
+      }
+    },
+    "expected_key": "G0081+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（count_transfer_day=0 两科均不计转科日，转出段可计 3 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科口径合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-082",
+    "title": "口径 count_transfer_day=0：转入段可计 6 天，计费 6 天合规",
+    "input": {
+      "stay_no": "G0082",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-11 10:00",
+      "actual_stay_days": 10,
+      "dept_path": [
+        "0103",
+        "0105"
+      ],
+      "transfers": [
+        {
+          "out_at": "2026-03-04 09:00",
+          "dept_from": "0103",
+          "in_at": "2026-03-04 09:00",
+          "dept_to": "0105"
+        }
+      ],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N83",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0105",
+          "fee_date": "2026-03-08",
+          "billed_qty": 6,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E90"
+        }
+      ],
+      "caliber_override": {
+        "count_transfer_day": 0
+      }
+    },
+    "expected_key": "G0082+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（count_transfer_day=0 转入段可计 6 天）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：转科口径合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-083",
+    "title": "非按日项目（化验费）在住院期内，不参与 R1；同住院床位费计满可计天数，合规",
+    "input": {
+      "stay_no": "G0083",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-09 10:00",
+      "actual_stay_days": 8,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N84",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 8,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E91"
+        },
+        {
+          "item_code": "HX0030",
+          "item_name": "化验费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-06",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E92"
+        }
+      ]
+    },
+    "expected_key": "G0083+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（按日项目 8 = 可计 8；化验费在住院期内不判）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：非按日项目样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-084",
+    "title": "非按日项目在出院当日，住院期内不判违规；按日项目计满合规",
+    "input": {
+      "stay_no": "G0084",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-05 10:00",
+      "actual_stay_days": 4,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N85",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 4,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E93"
+        },
+        {
+          "item_code": "JC0020",
+          "item_name": "诊察费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-05",
+          "billed_qty": 1,
+          "unit": "次",
+          "row_ref": "csv:daily_fee_detail!E94"
+        }
+      ]
+    },
+    "expected_key": "G0084+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §4 第 6 条（出院当日仍在住院日期区间内）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：非按日项目样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-085",
+    "title": "长住院 20 天：可计 20 天，计费 20 天合规",
+    "input": {
+      "stay_no": "G0085",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-21 09:00",
+      "actual_stay_days": 20,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N86",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-15",
+          "billed_qty": 20,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E95"
+        }
+      ]
+    },
+    "expected_key": "G0085+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 20 = 可计 20）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：长住院合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-086",
+    "title": "长住院 30 天：可计 30 天，计费 30 天合规",
+    "input": {
+      "stay_no": "G0086",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-31 09:00",
+      "actual_stay_days": 30,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N87",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-15",
+          "billed_qty": 30,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E96"
+        }
+      ]
+    },
+    "expected_key": "G0086+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 30 = 可计 30）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：长住院合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-087",
+    "title": "同住院两个按日项目各自计满可计天数（床位费 + 护理费），均合规",
+    "input": {
+      "stay_no": "G0087",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-06 10:00",
+      "actual_stay_days": 5,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N88",
+      "fee_items": [
+        {
+          "item_code": "ZL0010",
+          "item_name": "床位费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-03",
+          "billed_qty": 5,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E97"
+        },
+        {
+          "item_code": "HL0040",
+          "item_name": "护理费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-04",
+          "billed_qty": 5,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E98"
+        }
+      ]
+    },
+    "expected_key": "G0087+ZL0010",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（两按日项目均为 5 = 可计 5）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：多按日项目合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  },
+  {
+    "case_id": "gold-088",
+    "title": "出院当日不计且仅计 1 天（2 日住院）：可计 2 天，计费 2 天合规",
+    "input": {
+      "stay_no": "G0088",
+      "in_at": "2026-03-01 08:00",
+      "out_at": "2026-03-03 10:00",
+      "actual_stay_days": 2,
+      "dept_path": [
+        "0103"
+      ],
+      "transfers": [],
+      "missing_columns": [],
+      "stay_row_ref": "csv:settlement_list!N89",
+      "fee_items": [
+        {
+          "item_code": "HL0040",
+          "item_name": "护理费",
+          "dept_code": "0103",
+          "fee_date": "2026-03-01",
+          "billed_qty": 2,
+          "unit": "天",
+          "row_ref": "csv:daily_fee_detail!E99"
+        }
+      ]
+    },
+    "expected_key": "G0088+HL0040",
+    "expected_verdict": "合规",
+    "expected_basis": "domain/rules/医保违规负面清单.md §3.3（计费 2 = 可计 2）",
+    "rule_id": "R1",
+    "is_negative": true,
+    "source": "人工标注：短住院合法样表",
+    "annotator": "收费处日结岗A+医保办结算审核岗B（分歧信息科仲裁）"
+  }
+]

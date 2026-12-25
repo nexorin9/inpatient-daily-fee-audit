@@ -1,0 +1,2 @@
+生成数据，不参与通过判定
+seed=9 count=50 dirty_ratio=0.1

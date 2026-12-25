@@ -1,0 +1,31 @@
+{
+  "note": "生成数据，不参与通过判定",
+  "count": 20,
+  "seed": 1,
+  "dirty_ratio": 0.1,
+  "stay_rows": {
+    "settlement_list.csv": 16,
+    "settlement_list_no_transfer.csv": 6
+  },
+  "fee_rows": 38,
+  "dirty_forms": {
+    "gb18030_rare_name": 20,
+    "missing_transfer_columns": 6,
+    "multiheader_merged_cells": "daily_fee_detail_multiheader.csv + daily_fee_detail.xlsx",
+    "overlong_field": 1,
+    "dirty_rows_fee": 2,
+    "dirty_rows_settlement": 1,
+    "duplicate_rows_fee": 1,
+    "duplicate_rows_settlement": 1
+  },
+  "files": [
+    "NOTE.txt",
+    "daily_fee_detail.csv",
+    "daily_fee_detail.xlsx",
+    "daily_fee_detail_multiheader.csv",
+    "settlement_list.csv",
+    "settlement_list_no_transfer.csv"
+  ],
+  "optional_xlsx": true,
+  "notice": ""
+}

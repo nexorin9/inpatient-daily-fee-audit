@@ -1,0 +1,15 @@
+# 运行与验收依赖（Python 3.11+；本机实测 3.13）
+# 安装：python -m pip install -r requirements.txt
+# 说明：凭据一律从环境变量读取，见 fee_audit/config.py 与 README「配置」一节；本文件不含任何凭据。
+
+# HIS 只读接口 / 写回接口 / 模型网关 / 飞书与企业微信 HTTP 传输
+httpx>=0.27
+
+# xlsx 格式结算清单投递读取（CSV 投递无需）
+openpyxl>=3.1
+
+# 飞书长连接回调（WebSocket）；缺失时 doctor 报 DRIVER_MISSING，运行期明确降级到回复指令 / CLI 确认
+websockets>=12
+
+# 金标准回归 / 全量单测（scripts/verify.sh 用）
+pytest>=8

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群内回复指令确认 · 真实运行产物</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../fee_audit/card/card.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+.page { max-width: 1180px; width: 100%; margin: 0 auto; padding: var(--space-10) var(--space-8); }
+.page-title { margin: 0; font-size: var(--text-3xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); }
+.page-sub { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.section { margin-top: var(--space-8); }
+.section-title { margin: 0 0 var(--space-1); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); font-size: var(--text-lg); font-weight: var(--font-weight-semibold); }
+.section-note { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: var(--space-4); align-items: start; }
+.card-cell { min-width: 0; }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+.state-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--text-sm); }
+.state-table th, .state-table td { padding: var(--space-2); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.state-table th { background: var(--color-surface-subtle); font-size: var(--text-xs); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.state-table code { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-secondary); }
+.state-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.state-cell { display: flex; flex-direction: column; gap: var(--space-1); min-width: 140px; }
+.state-cell__label { font-size: var(--text-xs); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.component-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.component-item { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-sm); }
+.component-item code { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-secondary); }
+.demo-card { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.demo-views [hidden] { display: none; }
+.demo-feedback { min-height: 1.5em; margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--color-primary); transition: opacity var(--duration-2) var(--ease-in-out); }
+.shot-page { max-width: 640px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+.shot-page .section-note { margin-bottom: var(--space-2); }
+@media (max-width: 1024px) {
+  .page { padding: var(--space-8) var(--space-6); }
+  .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+}
+@media (max-width: 768px) {
+  .page { padding: var(--space-6) var(--space-4); }
+  .card-grid { grid-template-columns: 1fr; }
+  .state-row { padding: var(--space-2); }
+  .state-cell { min-width: 120px; }
+  .state-table { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<style>
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); margin: 0; }
+.evidence { max-width: 980px; margin: 0 auto; padding: var(--space-6); display: grid; gap: var(--space-4); }
+.evidence__title { margin: 0; font-size: var(--text-2xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); }
+.evidence__note { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--line-height-normal); }
+.evidence__label { margin: 0 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-wide); color: var(--color-text-secondary); }
+.chat { background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4); display: grid; gap: var(--space-3); }
+.chat__meta { font-size: var(--text-xs); color: var(--color-text-secondary); text-align: center; }
+.chat__row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+.chat__avatar { width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--color-primary-subtle); color: var(--color-primary); border: 1px solid var(--color-primary-border); display: grid; place-items: center; font-size: var(--text-2xs); font-weight: var(--font-weight-semibold); }
+.chat__bubble { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); display: grid; gap: var(--space-1); }
+.chat__bubble--bot { background: var(--color-info-subtle); border-color: var(--color-info-border); }
+.chat__who { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.chat__text { font-size: var(--text-base); line-height: var(--line-height-normal); word-break: break-word; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.fact { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); display: grid; gap: var(--space-1); }
+.fact__k { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.fact__v { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); word-break: break-word; }
+.term { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--line-height-normal); white-space: pre-wrap; word-break: break-word; }
+.evidence-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.evidence-table th, .evidence-table td { border-bottom: 1px solid var(--color-border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+.evidence-table th { color: var(--color-text-secondary); font-weight: var(--font-weight-semibold); font-size: var(--text-xs); }
+.evidence-table td.num, .evidence-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evidence-table tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+<main class="evidence"><header><h1 class="evidence__title">群内回复指令确认（真实运行产物）</h1><p class="evidence__note">长连接 / 卡片回调不可用时的兜底入口：群消息经 ReplyCommandHandler 解析 → 工号白名单核验 → 与卡片按钮共用的状态机与幂等写回出口。下方群消息与机器人回报文案来自本次实跑返回值（住院号已脱敏），不是手写示意。</p></header><section class="chat" aria-label="群聊片段"><div class="chat__meta">住院计费核查群 · 样例片段 · 2026-12-15T09:30:00Z</div><div class="chat__row"><div class="chat__avatar">E</div><div class="chat__bubble"><div class="chat__who">E1001（医保办结算审核岗）</div><div class="chat__text">王老师，请确认第 1 笔，谢谢</div></div></div><div class="chat__row"><div class="chat__avatar">核</div><div class="chat__bubble chat__bubble--bot"><div class="chat__who">住院计费核查助手</div><div class="chat__text">已确认并写回：第 1 笔 · S2***01 · 床位费（ZL0010） · 回执号 T-20260315-0001（操作人 E1001）</div></div></div></section><section><p class="evidence__label">本次实跑的落库结果</p><div class="facts"><div class="fact"><span class="fact__k">批次</span><span class="fact__v">batch_20260315</span></div><div class="fact"><span class="fact__k">命中的笔</span><span class="fact__v">第 1 笔 · S2***01 · （ZL0010）</span></div><div class="fact"><span class="fact__k">状态</span><span class="fact__v">judged → written_back</span></div><div class="fact"><span class="fact__k">回执号 / 出站</span><span class="fact__v">T-20260315-0001 · 出站 1 次 · 回执 1 条</span></div><div class="fact"><span class="fact__k">状态迁移轨迹</span><span class="fact__v">judged→confirmed → confirmed→written_back</span></div><div class="fact"><span class="fact__k">操作人 / 白名单</span><span class="fact__v">E1001（在 CF_REPLY_WHITELIST 白名单内）</span></div></div></section><p class="evidence__note">生成方式：python -m fee_audit.preview --evidence（真实执行 ReplyCommandHandler；出站以注入回执号替身验证幂等，无网络请求）</p></main>
+</body>
+</html>
